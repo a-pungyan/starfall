@@ -1,45 +1,110 @@
-# Starfall • development starter
 
-A browser draft assistant for Dota 2. Pick a hero, see who works well with them, who threatens them and who they beat, then learn why. Starfall is a working name.
+# ✦ Starfall
 
-**Stage** · Planning complete enough to start a prototype. This pack contains documentation and a first exercise. No running app, verified matchup dataset or production artwork yet.
+An interactive, pixel-art drafting assistant for Dota 2.
 
-## Start here on Windows
+Starfall helps players make informed hero selections by visualizing hero synergies, counters and favourable matchups in an interactive fantasy environment. It is designed to support quick decisions during drafting while helping players develop a deeper understanding of hero interactions.
 
-Extract the archive. Open the folder containing this README in VS Code and open a PowerShell terminal. Run each line separately.
+## Development Status
 
-```powershell
-git --version
-node --version
-npm.cmd --version
-py --version
-git status
+🚧 Currently in early development.
+
+The project is being developed incrementally, beginning with core application logic and automated testing before progressing to the interactive interface and statistical data integration.
+
+## Features
+
+### Implemented
+
+- Hero eligibility filtering
+- Automated unit testing with Vitest
+- TypeScript development foundation
+
+### Planned
+
+- Interactive pixel-art floating island
+- Animated chibi hero sprites
+- Visual hero synergy and counter relationships
+- Multi-hero draft recommendations
+- Matchup statistics and explanations
+- Personalized hero pools
+- Position-based recommendations
+- Interactive hero searches and filters
+- Adaptive gameplay patch analysis
+
+## Technology Stack
+
+| Technology | Purpose | Status |
+|---|---|---|
+| TypeScript | Core application logic | Implemented |
+| Vitest | Automated testing | Implemented |
+| React | User interface | Planned |
+| Vite | Frontend build tooling | Planned |
+| PixiJS | 2D rendering and animation | Planned |
+| Zustand | Application state management | Planned |
+| Python | Statistical data processing | Planned |
+
+## Getting Started
+
+### Prerequisites
+
+- Git
+- Node.js
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/a-pungyan/starfall.git
+cd starfall
+npm ci
 ```
 
-Git history is excluded from the ZIP. In a fresh standalone folder, if Git reports no repository, run `git init -b main`. If it shows another project's files, check your folder before continuing. Keep the learning journal private. Review the starter before making your own first commit.
+### Running Tests
 
-```powershell
-git add README.md AGENTS.md docs .gitignore
-git diff --cached
-git commit -m "docs: record Starfall design and development plan"
-git switch -c feature/draft-eligibility
+```bash
+npm test
 ```
 
-For the first test only, initialize the Node project in this folder and install the test tools. Use a current Node LTS release.
+On Windows PowerShell, use `npm.cmd` if script execution policies prevent npm from running.
 
-```powershell
-npm.cmd init -y
-npm.cmd install -D vitest typescript
-npm.cmd pkg set scripts.test="vitest run"
-```
+The project currently contains six passing unit tests covering hero eligibility and ban-related edge cases.
 
-Then use the [first exercise](docs/testing.md). Run `npm.cmd test` after writing the first test and stub. Commit the lockfile with your tooling. Add React and Vite to the same project when building the screen. No remote is required.
+## Development Approach
 
-## Guide
+Starfall follows an incremental development process focused on maintainability, usability and test-driven development.
 
-- [Product, user stories and milestones](docs/product.md)
-- [Decision log](docs/decisions.md)
-- [Architecture, scoring and data](docs/architecture.md)
-- [Testing and first exercise](docs/testing.md)
-- [Mentoring agreement](AGENTS.md) and [prompt examples](docs/prompts.md)
-- [Learning journal and portfolio worksheet](private/journal.md) · intentionally ignored by Git
+- Feature-based architecture
+- Test-driven development (TDD)
+- Conventional commits
+- Feature branches and pull requests
+- Separation of application logic and visual rendering
+- Risk-based testing
+
+## Roadmap
+
+- [x] Product discovery and requirements
+- [x] Visual concept and interface planning
+- [x] Initial repository setup
+- [x] Hero eligibility and unit testing
+- [ ] Draft management
+- [ ] Hero data integration
+- [ ] Recommendation algorithm
+- [ ] Interactive visual prototype
+- [ ] Statistical data integration
+- [ ] Personalization
+- [ ] Public deployment
+
+## Documentation
+
+- [Product Requirements](docs/product.md)
+- [Technical Architecture](docs/architecture.md)
+- [Design Decisions](docs/decisions.md)
+- [Testing Strategy](docs/testing.md)
+
+## About
+
+Starfall is an independent personal software development project exploring interactive data visualization, game analytics and full-stack development.
+
+Developed by [Andrea](https://github.com/a-pungyan).
+
+Starfall is not affiliated with or endorsed by Valve Corporation.
