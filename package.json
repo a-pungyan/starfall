@@ -1,0 +1,33 @@
+{
+  "name": "starfall",
+  "version": "1.0.0",
+  "description": "A browser draft assistant for Dota 2. Pick a hero, see who works well with them, who threatens them and who they beat, then learn why. Starfall is a working name.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/a-pungyan/starfall.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/a-pungyan/starfall/issues"
+  },
+  "homepage": "https://github.com/a-pungyan/starfall#readme",
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^4.0.145",
+    "@supabase/supabase-js": "^2.121.0",
+    "ai": "^7.1.21"
+  }
+}
