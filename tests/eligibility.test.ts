@@ -1,6 +1,5 @@
 import { test, expect } from "vitest";
 import { getEligibleHeroes } from "../src/core/eligibility";
-import { getEventListeners } from "node:events";
 
 test("excludes banned heroes", () => {
   // Arrange: prepare the inputs
@@ -51,10 +50,75 @@ test("no candidates exist", () => {
 })
 
 test("banned hero not candidate", () => {
-    const candidates: number[] = [12,68,34]
+    const candidates = [12,68,34]
     const banned = [11]
     
     const eligibleHeroes = getEligibleHeroes(candidates,banned)
 
     expect(eligibleHeroes).toEqual([12,68,34])
+})
+
+test("excludes already picked heroes", () => {
+    //Arrange
+    const candidates = [12,68,34,11,25]
+    const banned = [68]
+    const alliedPicks = [34]
+    const enemyPicks = [25]
+    //Act
+    const eligibleHeroes = getEligibleHeroes(candidates,banned,alliedPicks,enemyPicks)
+
+    //Assert
+    expect(eligibleHeroes).toEqual([12,11])
+})
+
+test("no heroes picked by either team", () => {
+    //Arrange
+    const candidates = [12,68,34,11,25]
+    const banned = [68]
+    const alliedPicks: number[] = []
+    const enemyPicks: number[] = []
+    //Act
+    const eligibleHeroes = getEligibleHeroes(candidates,banned,alliedPicks,enemyPicks)
+
+    //Assert
+    expect(eligibleHeroes).toEqual([12,34,11,25])
+})
+
+test("Multiple heroes picked", () => {
+    //Arrange
+    const candidates = [12,68,34,11,25]
+    const banned = [68]
+    const alliedPicks= [23,34]
+    const enemyPicks= [11,25]
+    //Act
+    const eligibleHeroes = getEligibleHeroes(candidates,banned,alliedPicks,enemyPicks)
+
+    //Assert
+    expect(eligibleHeroes).toEqual([12])
+})
+
+test("Every candidate already picked", () => {
+    //Arrange
+    const candidates = [12,68,34,11,25]
+    const banned: number[] = []
+    const alliedPicks= [12,68,34]
+    const enemyPicks= [11,25]
+    //Act
+    const eligibleHeroes = getEligibleHeroes(candidates,banned,alliedPicks,enemyPicks)
+
+    //Assert
+    expect(eligibleHeroes).toEqual([])
+})
+
+test("picked hero not in candidates array", () => {
+    //Arrange
+    const candidates = [12,68,34,11,25]
+    const banned: number[] = []
+    const alliedPicks= [26]
+    const enemyPicks= [27]
+    //Act
+    const eligibleHeroes = getEligibleHeroes(candidates,banned,alliedPicks,enemyPicks)
+
+    //Assert
+    expect(eligibleHeroes).toEqual([12,68,34,11,25])
 })
