@@ -58,3 +58,16 @@ test("banned hero not candidate", () => {
 
     expect(eligibleHeroes).toEqual([12,68,34])
 })
+
+test("excludes already picked heroes", () => {
+    //Arrange
+    const candidates = [12,68,34,11,25]
+    const banned = [68]
+    const alliedPicks = [34]
+    const enemyPicks = [25]
+    //Act
+    const eligibleHeroes = getEligibleHeroes(candidates,banned,alliedPicks,enemyPicks)
+
+    //Assert
+    expect(eligibleHeroes).toEqual([12,11])
+})
